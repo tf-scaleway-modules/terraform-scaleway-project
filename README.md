@@ -31,8 +31,8 @@ A Terraform/OpenTofu module for a Scaleway landing-zone building block: one proj
 
 ```hcl
 module "project" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-project.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/project/scaleway"
+  version = "~> 1.0"
   name        = "team-a"
   description = "Workloads of team A"
 }
@@ -42,8 +42,8 @@ module "project" {
 
 ```hcl
 module "project" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-project.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/project/scaleway"
+  version = "~> 1.0"
   name = "team-a"
 
   budget = {
