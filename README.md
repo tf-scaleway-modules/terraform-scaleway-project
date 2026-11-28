@@ -67,7 +67,8 @@ This module creates no IAM. Use the sibling [scaleway-iam](https://github.com/tf
 
 ```hcl
 module "iam" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-iam.git?ref=vX.Y.Z"
+  source  = "tf-scaleway-modules/iam/scaleway"
+  version = "~> 4.0"
   # ... groups, then a policy whose rule is scoped to this project:
   # rules = [{ permission_set_names = ["ProjectManager"], project_ids = [module.project.project_id] }]
 }
