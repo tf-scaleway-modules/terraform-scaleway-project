@@ -140,14 +140,14 @@ See [TESTING.md](TESTING.md): `mise run test` (unit), `mise run test-integration
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_scaleway"></a> [scaleway](#requirement\_scaleway) | ~> 2.89 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_scaleway"></a> [scaleway](#provider\_scaleway) | ~> 2.89 |
 
 ## Modules
@@ -157,7 +157,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [scaleway_account_project.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/account_project) | resource |
 | [scaleway_billing_budget.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/billing_budget) | resource |
 | [scaleway_billing_budget_alert.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/billing_budget_alert) | resource |
@@ -169,7 +169,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_budget"></a> [budget](#input\_budget) | Optional billing budget; `null` creates none. budget\_single\_per\_organization: a Scaleway budget covers the WHOLE ORGANIZATION, not this project, and the API allows ONE budget per organization ("Budget limit of 1 per organization reached"): only one module instance may own it, and removing `budget` (or that instance) DELETES the organization budget, its alerts and its notifications. An organization that already has a budget cannot create this one (import it first). NOT exercised against the real API in v1.0.0 (unit-tested only). The provider reads alerts and notifications back through its default organization, so the provider must target the organization of the project: the module refuses (plan-time precondition) an `organization_id` that differs from the organization of the provider's default project, and the provider must have a default project and `SCW_DEFAULT_ORGANIZATION_ID` set to that organization.<br/>`consumption_limit` is a whole number of euros (1 to 1000000), `enabled` switches alerting on or off, `alerts` is a map keyed by a stable label whose `threshold` is an integer percentage of the limit (1 to 100, unique across alerts). Recipients go in `budget_notifications`. | <pre>object({<br/>    consumption_limit = number<br/>    enabled           = optional(bool, true)<br/>    alerts = optional(map(object({<br/>      threshold = number<br/>    })), {})<br/>  })</pre> | `null` | no |
 | <a name="input_budget_notifications"></a> [budget\_notifications](#input\_budget\_notifications) | Notification targets of the budget alerts, keyed by a stable label: `alert` is a key of `budget.alerts`; `email_addresses`, `sms_phone_numbers` (E.164, for example +33612345678) and `webhook_urls` (`https://`) are sets, at least one non-empty per entry. Requires `budget`. SENSITIVE and stored in state: a webhook URL may carry a token and emails and phone numbers are personal data, and the provider has no write-only argument for them. Prefer team aliases and revocable webhooks. | <pre>map(object({<br/>    alert             = string<br/>    email_addresses   = optional(set(string), [])<br/>    sms_phone_numbers = optional(set(string), [])<br/>    webhook_urls      = optional(set(string), [])<br/>  }))</pre> | `{}` | no |
 | <a name="input_description"></a> [description](#input\_description) | Description of the project, at most 255 characters. | `string` | `""` | no |
@@ -179,7 +179,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_budget_alert_ids"></a> [budget\_alert\_ids](#output\_budget\_alert\_ids) | IDs of the budget alerts keyed like budget.alerts, empty without a budget. |
 | <a name="output_budget_id"></a> [budget\_id](#output\_budget\_id) | The ID of the organization budget, null without a budget. |
 | <a name="output_created_at"></a> [created\_at](#output\_created\_at) | Creation date of the project (ISO 8601). |
